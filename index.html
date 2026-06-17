@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kova Holdings</title>
+<meta name="description" content="Kova Holdings — a family-built holding company backing ventures under the Blu brand." />
+<style>
+  :root {
+    --navy: #0b1f3a;
+    --navy-2: #102a4c;
+    --blu: #1f63d6;
+    --blu-light: #4f8bef;
+    --ink: #0b1f3a;
+    --muted: #5b6b82;
+    --line: #e5ebf3;
+    --bg-soft: #f5f8fc;
+    --white: #ffffff;
+    --radius: 18px;
+    --shadow: 0 18px 50px -20px rgba(11, 31, 58, 0.28);
+    --max: 1080px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--white);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Header ---------- */
+  header {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(255,255,255,0.82);
+    backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: 0.04em; }
+  .brand .mark { width: 30px; height: 30px; }
+  .brand .name { font-size: 0.95rem; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 28px; font-size: 0.92rem; color: var(--muted); font-weight: 500; }
+  .nav-links a:hover { color: var(--blu); }
+  @media (max-width: 560px) { .nav-links { display: none; } }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    background:
+      radial-gradient(900px 500px at 75% -10%, rgba(79,139,239,0.35), transparent 60%),
+      linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 55%, #163763 100%);
+    color: #eaf1fb;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 46px 46px;
+    -webkit-mask-image: radial-gradient(700px 400px at 70% 0%, #000, transparent 70%);
+            mask-image: radial-gradient(700px 400px at 70% 0%, #000, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner { position: relative; z-index: 1; padding: 96px 0 104px; }
+  .eyebrow {
+    display: inline-block; font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--blu-light); font-weight: 600; margin-bottom: 22px;
+  }
+  .hero h1 {
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    line-height: 1.05; font-weight: 800; letter-spacing: -0.02em;
+    margin-bottom: 22px; color: #fff;
+  }
+  .hero p {
+    font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+    color: #b9cae3; max-width: 620px; font-weight: 400;
+  }
+  .scroll-cue { margin-top: 40px; display: inline-flex; align-items: center; gap: 10px; font-size: 0.9rem; color: #8fa6c6; }
+  .scroll-cue:hover { color: #fff; }
+
+  /* ---------- Section frame ---------- */
+  section.block { padding: 84px 0; }
+  .block.soft { background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .label { font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--blu); font-weight: 600; margin-bottom: 14px; }
+  .block h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); letter-spacing: -0.01em; line-height: 1.15; margin-bottom: 18px; }
+  .lead { font-size: 1.12rem; color: var(--muted); max-width: 640px; }
+
+  /* ---------- Companies ---------- */
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 44px; }
+  @media (max-width: 720px) { .cards { grid-template-columns: 1fr; } }
+  .card {
+    display: flex; flex-direction: column;
+    background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 30px; transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: #cdddf4; }
+  .tag {
+    align-self: flex-start; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--blu); background: rgba(31,99,214,0.09); padding: 5px 11px; border-radius: 999px; margin-bottom: 18px;
+  }
+  .card h3 { font-size: 1.35rem; margin-bottom: 8px; }
+  .card p { color: var(--muted); font-size: 0.98rem; flex-grow: 1; }
+  .card .go { margin-top: 22px; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--blu); font-size: 0.95rem; }
+  .card:hover .go { gap: 12px; }
+  .card .domain { display:block; margin-top: 4px; font-size: 0.85rem; color: #97a6bd; }
+
+  /* ---------- Structure note ---------- */
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 44px; }
+  @media (max-width: 720px) { .pillars { grid-template-columns: 1fr; } }
+  .pillar { padding: 26px; border-left: 3px solid var(--blu); background: var(--white); border-radius: 0 12px 12px 0; box-shadow: var(--shadow); }
+  .pillar h4 { font-size: 1.05rem; margin-bottom: 8px; }
+  .pillar p { color: var(--muted); font-size: 0.94rem; }
+
+  /* ---------- Footer ---------- */
+  footer { background: var(--navy); color: #aebfd8; padding: 56px 0 40px; }
+  .foot-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px; align-items: flex-start; }
+  .foot-brand { display:flex; align-items:center; gap:12px; color:#fff; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; font-size:0.95rem; }
+  .foot-links { display:flex; gap: 26px; font-size: 0.92rem; }
+  .foot-links a:hover { color:#fff; }
+  .foot-rule { height:1px; background: rgba(255,255,255,0.12); margin: 34px 0 22px; }
+  .foot-meta { font-size: 0.82rem; color:#7e93b4; display:flex; flex-wrap:wrap; justify-content: space-between; gap: 12px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="37" height="37" rx="9" stroke="#1f63d6" stroke-width="2"/>
+        <path d="M14 11v18M14 20l9-9M14 20l9 9" stroke="#1f63d6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="name">Kova Holdings</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#companies">Companies</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <span class="eyebrow">Holding Company</span>
+    <h1>Kova Holdings</h1>
+    <p>A privately held company that builds, owns and backs ventures under the&nbsp;<strong style="color:#fff">Blu</strong>&nbsp;brand.</p>
+    <a class="scroll-cue" href="#companies">Our companies
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M12 19l6-6M12 19l-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</section>
+
+<section class="block" id="companies">
+  <div class="wrap">
+    <div class="label">The Portfolio</div>
+    <h2>One group. Built under Blu.</h2>
+    <p class="lead">Kova holds and funds; the operating companies carry the Blu name. Each is its own entity, wholly owned by Kova&nbsp;Holdings.</p>
+
+    <div class="cards">
+      <a class="card" href="https://blureviewreports.co.za" target="_blank" rel="noopener">
+        <span class="tag">Blu</span>
+        <h3>Blu Review Reports</h3>
+        <p>Professional business and financial reporting &mdash; clear, decision-ready documents.
+          <span class="domain">blureviewreports.co.za</span>
+        </p>
+        <span class="go">Visit site
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </a>
+
+      <a class="card" href="https://blu-data.com" target="_blank" rel="noopener">
+        <span class="tag">Blu</span>
+        <h3>Blu Data</h3>
+        <p>Data services and analytics &mdash; turning raw information into something useful.
+          <span class="domain">blu-data.com</span>
+        </p>
+        <span class="go">Visit site
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="block soft" id="about">
+  <div class="wrap">
+    <div class="label">About</div>
+    <h2>A family-built holding company.</h2>
+    <p class="lead">Kova Holdings exists to build useful things and hold them well &mdash; backing each Blu venture with capital, structure and patience, and keeping what they build safe under one roof.</p>
+
+    <div class="pillars">
+      <div class="pillar">
+        <h4>Build</h4>
+        <p>We start and grow ventures under the Blu brand, one at a time.</p>
+      </div>
+      <div class="pillar">
+        <h4>Hold</h4>
+        <p>Each company is wholly owned and ring-fenced beneath the group.</p>
+      </div>
+      <div class="pillar">
+        <h4>Back</h4>
+        <p>Kova allocates capital across the portfolio and funds what's next.</p>
+      </div>
+    </div>
+
+    <p style="margin-top:38px; color:var(--muted); font-size:0.95rem; font-style:italic;">
+      Kova takes its name from the two who keep us company &mdash; Koda and Avaya.
+    </p>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <svg width="26" height="26" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="37" height="37" rx="9" stroke="#4f8bef" stroke-width="2"/>
+            <path d="M14 11v18M14 20l9-9M14 20l9 9" stroke="#4f8bef" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Kova Holdings
+        </div>
+        <p style="margin-top:14px; max-width:320px; font-size:0.92rem;">Privately held. Building under the Blu brand.</p>
+      </div>
+      <div class="foot-links">
+        <a href="https://blureviewreports.co.za" target="_blank" rel="noopener">Blu Review Reports</a>
+        <a href="https://blu-data.com" target="_blank" rel="noopener">Blu Data</a>
+        <a href="mailto:hello@blu-data.com">Contact</a>
+      </div>
+    </div>
+    <div class="foot-rule"></div>
+    <div class="foot-meta">
+      <span>&copy; 2026 Kova Holdings (Pty) Ltd. All rights reserved.</span>
+      <span>South Africa</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
